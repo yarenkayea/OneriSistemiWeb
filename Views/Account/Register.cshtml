@@ -1,0 +1,35 @@
+﻿@model OneriSistemi.Models.User
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center mb-4">📝 Kayıt Ol</h2>
+
+                <form asp-action="Register" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Kullanıcı Adı</label>
+                        <input asp-for="UserName" class="form-control" placeholder="Adınızı giriniz" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input asp-for="Email" class="form-control" placeholder="ornek@mail.com" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Şifre</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Şifrenizi giriniz" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Kayıt Ol</button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Zaten hesabın var mı?
+                    <a href="/Account/Login">Giriş yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

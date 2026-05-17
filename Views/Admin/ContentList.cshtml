@@ -1,0 +1,65 @@
+﻿@model List<OneriSistemi.Models.Content>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🎬 İçerik Yönetimi</h2>
+        <a href="/Admin/AddContent" class="btn btn-primary">+ Yeni İçerik Ekle</a>
+    </div>
+
+    <div class="card shadow-sm p-3">
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <div class="alert alert-info">
+                Henüz içerik eklenmemiş.
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Başlık</th>
+                        <th>Tür</th>
+                        <th>Yıl</th>
+                        <th>Puan</th>
+                        <th>KategoriId</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Category.CategoryName</td>
+                            <td>@item.Title</td>
+                            <td>@item.ContentType</td>
+                            <td>@item.ReleaseYear</td>
+                            <td>@item.AverageScore</td>
+                            <td>@item.CategoryId</td>
+
+                            <td>
+                                <a href="/Admin/EditContent/@item.ContentId" class="btn btn-warning btn-sm">
+                                    Düzenle
+                                </a>
+
+                                <a href="/Admin/DeleteContent/@item.ContentId"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Bu içeriği silmek istediğine emin misin?');">
+                                    Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+
+</div>

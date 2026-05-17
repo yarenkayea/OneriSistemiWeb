@@ -1,0 +1,36 @@
+﻿@model List<OneriSistemi.Models.Content>
+
+<div class="container mt-4">
+    <h2 class="mb-4">🎬 Filmler</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    @{
+                        var type = item.ContentType?.Trim();
+
+                        string imagePath = type == "Dizi"
+                        ? "/images/dizi.png"
+                        : type == "Kitap"
+                        ? "/images/kitap.png"
+                        : "/images/film.jpg";
+                    }
+
+                    <img src="@Url.Content(imagePath)"
+                         class="card-img-top"
+                         style="height:400px; object-fit:cover;"
+                         alt="@item.ContentType">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Title</h5>
+                        <p class="card-text">@item.Description</p>
+                        <p><strong>Yıl:</strong> @item.ReleaseYear</p>
+                        <p><strong>Puan:</strong> @item.AverageScore</p>
+                        <a href="/Content/Details/@item.ContentId" class="btn btn-primary">Detay</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

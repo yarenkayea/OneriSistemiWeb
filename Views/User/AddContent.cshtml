@@ -1,0 +1,48 @@
+﻿@model OneriSistemi.Models.Content
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4">➕ İçerik Öner</h2>
+
+        <p class="text-muted">
+            Eklediğiniz içerik admin onayından sonra sistemde yayınlanacaktır.
+        </p>
+
+        <form asp-action="AddContent" method="post">
+            <div class="mb-3">
+                <label class="form-label">Başlık</label>
+                <input asp-for="Title" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">İçerik Türü</label>
+                <select asp-for="ContentType" class="form-control">
+                    <option value="">Seçiniz</option>
+                    <option value="Film">Film</option>
+                    <option value="Dizi">Dizi</option>
+                    <option value="Kitap">Kitap</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Çıkış Yılı</label>
+                <input asp-for="ReleaseYear" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
+                    <option value="">Kategori Seçiniz</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Onaya Gönder</button>
+            <a href="/Content/Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>

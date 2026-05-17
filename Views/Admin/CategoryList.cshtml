@@ -1,0 +1,25 @@
+﻿@model List<OneriSistemi.Models.Category>
+
+<div class="container mt-4">
+    <h2 class="mb-4">📚 Kategoriler</h2>
+
+    <div class="card shadow-sm p-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Kategori Adı</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cat in Model)
+                {
+                    <tr>
+                        <td>@cat.CategoryId</td>
+                        <td>@cat.CategoryName</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

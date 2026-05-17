@@ -1,0 +1,43 @@
+﻿@model List<OneriSistemi.Models.Content>
+
+<div class="container mt-4">
+    <h2 class="mb-4">📂 Eklediklerim</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz eklediğiniz içerik bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        @{
+                            var type = item.ContentType?.Trim();
+
+                            string imagePath = type == "Dizi"
+                            ? "/images/dizi.png"
+                            : type == "Kitap"
+                            ? "/images/kitap.png"
+                            : "/images/film.jpg";
+                        }
+
+                        <img src="@Url.Content(imagePath)" class="card-img-top" style="height:250px; object-fit:cover;" alt="@item.ContentType">
+
+                        <div class="card-body">
+                            <h5>@item.Title</h5>
+                            <p>@item.Description</p>
+                            <p><strong>Tür:</strong> @item.ContentType</p>
+                            <p><strong>Durum:</strong> @(item.IsApproved ? "Onaylandı" : "Onay Bekliyor")</p>
+                            <a href="/Content/Details/@item.ContentId" class="btn btn-dark">Detay</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

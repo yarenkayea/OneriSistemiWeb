@@ -1,0 +1,107 @@
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OneriSistemi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OneriSistemi.styles.css" asp-append-version="true" />
+</head>
+
+<body style="background-color:#f5f5f5;">
+
+    <header>
+        <nav class="navbar navbar-dark bg-dark shadow-sm">
+            <div class="container-fluid px-4">
+
+                <div class="w-100 d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                    <a class="navbar-brand fw-bold fs-4 m-0" href="/Home/Index">
+                        🎬 OneriSistemi
+                    </a>
+
+                    @if (Context.Session.GetInt32("RoleId") == 1)
+                    {
+                        <div class="d-flex flex-wrap gap-3 align-items-center">
+                            <a class="nav-link text-light" href="/Admin/Dashboard">📊 Admin Paneli</a>
+                            <a class="nav-link text-light" href="/Admin/PendingContents">⏳ Onay Bekleyenler</a>
+                            <a class="nav-link text-light" href="/Admin/ContentList">🎬 İçerikler</a>
+                            <a class="nav-link text-light" href="/Admin/UserList">👥 Kullanıcılar</a>
+                            <a class="nav-link text-light" href="/Admin/CategoryList">📂 Kategoriler</a>
+                            <a class="nav-link text-light" href="/Admin/CommentList">💬 Yorumlar</a>
+                            <a class="nav-link text-danger" href="/Account/Logout">Çıkış</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex flex-wrap gap-3">
+                            <a class="nav-link text-light" href="/Home/Index">Ana Sayfa</a>
+                            <a class="nav-link text-light" href="/Content/Index">Tüm İçerikler</a>
+                            <a class="nav-link text-light" href="/Content/Movies">Filmler</a>
+                            <a class="nav-link text-light" href="/Content/Series">Diziler</a>
+                            <a class="nav-link text-light" href="/Content/Books">Kitaplar</a>
+                        </div>
+
+                        @if (Context.Session.GetString("UserName") != null)
+                        {
+                            <div class="d-flex flex-wrap gap-3 align-items-center">
+                                <a class="nav-link text-light" href="/User/AddContent">➕ İçerik Öner</a>
+                                <a class="nav-link text-light" href="/User/MyList">📌 Listem</a>
+                                <a class="nav-link text-light" href="/User/Recommendations">✨ Önerilerim</a>
+                                <a class="nav-link text-light" href="/User/Favorites">❤️ Favorilerim</a>
+                                <a class="nav-link text-info" href="/User/Profile">👤 @Context.Session.GetString("UserName")</a>
+                                <a class="nav-link text-light" href="/User/MyContents">📂 Eklediklerim</a>
+                                <a class="nav-link text-danger" href="/Account/Logout">Çıkış</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex gap-3">
+                                <a class="nav-link text-light" href="/Account/Login">Giriş</a>
+                                <a class="nav-link text-light" href="/Account/Register">Kayıt</a>
+                            </div>
+                        }
+                    }
+                </div>
+
+                @if (Context.Session.GetInt32("RoleId") != 1)
+                {
+                    <div class="w-100 mt-3">
+                        <form class="d-flex justify-content-center gap-2" asp-controller="Content" asp-action="Search" method="get">
+                            <input class="form-control" style="max-width:360px;" type="search" name="searchText" placeholder="İçerik ara..." />
+
+                            <select class="form-select" name="contentType" style="max-width:130px;">
+                                <option value="">Tümü</option>
+                                <option value="Film">Film</option>
+                                <option value="Dizi">Dizi</option>
+                                <option value="Kitap">Kitap</option>
+                            </select>
+
+                            <button class="btn btn-outline-light" type="submit">Ara</button>
+                        </form>
+                    </div>
+                }
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-4 mb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <small>&copy; 2026 - OneriSistemi | Film, Dizi ve Kitap Öneri Platformu</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

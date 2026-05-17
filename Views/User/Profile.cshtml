@@ -1,0 +1,15 @@
+﻿<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2>👤 Profilim</h2>
+        <hr />
+
+        <p><strong>Kullanıcı Adı:</strong> @ViewBag.UserName</p>
+        <p><strong>Favori Sayısı:</strong> @ViewBag.FavoriteCount</p>
+        <p><strong>Yorum Sayısı:</strong> @ViewBag.CommentCount</p>
+        <p><strong>Listeye Eklenen İçerik Sayısı:</strong> @ViewBag.ListCount</p>
+
+        <a href="/User/Favorites" class="btn btn-primary">Favorilerimi Gör</a>
+        <a href="/User/MyList" class="btn btn-dark">Listemi Gör</a>
+        <a href="/User/Recommendations" class="btn btn-success">Önerilerim</a>
+    </div>
+</div>

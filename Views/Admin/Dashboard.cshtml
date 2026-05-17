@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Admin Paneli</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5 class="card-title">👥 Kullanıcılar</h5>
+                    <h2>@ViewBag.UserCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5 class="card-title">🎬 İçerikler</h5>
+                    <h2>@ViewBag.ContentCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5 class="card-title">💬 Yorumlar</h5>
+                    <h2>@ViewBag.CommentCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body">
+                    <h5 class="card-title">❤️ Favoriler</h5>
+                    <h2>@ViewBag.FavoriteCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            Yönetim İşlemleri
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a href="/Admin/PendingContents" class="btn btn-outline-primary w-100 p-3">
+                        ⏳ Onay Bekleyen İçerikler
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/Admin/ContentList" class="btn btn-outline-success w-100 p-3">
+                        🎬 İçerik Yönetimi
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/Admin/UserList" class="btn btn-outline-secondary w-100 p-3">
+                        👥 Kullanıcı Yönetimi
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/Admin/CategoryList" class="btn btn-outline-warning w-100 p-3">
+                        📂 Kategori Yönetimi
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/Admin/CommentList" class="btn btn-outline-info w-100 p-3">
+                        💬 Yorum Yönetimi
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/Admin/AddContent" class="btn btn-outline-danger w-100 p-3">
+                        ➕ Yeni İçerik Ekle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

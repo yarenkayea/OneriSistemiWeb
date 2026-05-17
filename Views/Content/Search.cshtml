@@ -1,0 +1,45 @@
+﻿@model List<OneriSistemi.Models.Content>
+
+<div class="container mt-4">
+    <h2 class="mb-4">🔍 Arama Sonuçları</h2>
+
+    @if (!string.IsNullOrEmpty(ViewBag.SearchText))
+    {
+        <p><strong>Aranan Kelime:</strong> @ViewBag.SearchText</p>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewBag.ContentType))
+    {
+        <p><strong>Seçilen Tür:</strong> @ViewBag.ContentType</p>
+    }
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-warning">
+            Aramanıza uygun içerik bulunamadı.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <img src="https://picsum.photos/400/220?random=@item.ContentId" class="card-img-top">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Title</h5>
+                            <p class="card-text">@item.Description</p>
+                            <p><strong>Tür:</strong> @item.ContentType</p>
+                            <p><strong>Kategori:</strong> @item.Category.CategoryName</p>
+                            <p><strong>Puan:</strong> @item.AverageScore</p>
+
+                            <a href="/Content/Details/@item.ContentId" class="btn btn-dark">Detay</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

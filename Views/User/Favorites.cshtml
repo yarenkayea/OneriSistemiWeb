@@ -1,0 +1,48 @@
+﻿@model List<OneriSistemi.Models.UserList>
+
+<div class="container mt-4">
+    <h2 class="mb-4">❤️ Favorilerim</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Henüz favorilere eklenmiş içerik yok.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        @{
+                            var type = item.Content.ContentType?.Trim();
+
+                            string imagePath = type == "Dizi"
+                            ? "/images/dizi.png"
+                            : type == "Kitap"
+                            ? "/images/kitap.png"
+                            : "/images/film.jpg";
+                        }
+
+                        <img src="@Url.Content(imagePath)"
+                             class="card-img-top"
+                             style="height:250px; object-fit:cover;"
+                             alt="@item.Content.ContentType">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Content.Title</h5>
+                            <p class="card-text">@item.Content.Description</p>
+                            <p><strong>Tür:</strong> @item.Content.ContentType</p>
+                            <p><strong>Puan:</strong> @item.Content.AverageScore</p>
+
+                            <a href="/Content/Details/@item.ContentId" class="btn btn-dark">Detay</a>
+                            <a href="/User/RemoveFavorite/@item.ContentId" class="btn btn-danger">Favoriden Çıkar</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

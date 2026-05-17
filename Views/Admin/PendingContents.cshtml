@@ -1,0 +1,61 @@
+﻿@model List<OneriSistemi.Models.Content>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">⏳ Onay Bekleyen İçerikler</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Onay bekleyen içerik bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm p-3">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Başlık</th>
+                        <th>Tür</th>
+                        <th>Kategori</th>
+                        <th>Yıl</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ContentId</td>
+                            <td>@item.Title</td>
+                            <td>@item.ContentType</td>
+                            <td>@item.Category.CategoryName</td>
+                            <td>@item.ReleaseYear</td>
+
+                            <td>
+                                <a href="/Admin/ApproveContent/@item.ContentId"
+                                   class="btn btn-success btn-sm">
+                                    ✔ Onayla
+                                </a>
+
+                                <a href="/Admin/DeleteContent/@item.ContentId"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Silmek istediğine emin misin?');">
+                                    ✖ Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

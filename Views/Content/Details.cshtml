@@ -1,0 +1,128 @@
+﻿@model OneriSistemi.Models.Content
+@using Microsoft.AspNetCore.Http
+
+@{
+    var type = Model.ContentType?.Trim();
+
+    string imagePath = type == "Dizi"
+        ? "/images/dizi.png"
+        : type == "Kitap"
+            ? "/images/kitap.png"
+            : "/images/film.jpg";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-3">@Model.Title</h2>
+
+        <img src="@Url.Content(imagePath)"
+             class="img-fluid rounded mb-4"
+             style="width:100%; height:300px; object-fit:cover;"
+             alt="@Model.ContentType">
+
+        <p><strong>Tür:</strong> @Model.ContentType</p>
+        <p><strong>Kategori:</strong> @(Model.Category?.CategoryName ?? "Kategori yok")</p>
+        <p><strong>Yıl:</strong> @Model.ReleaseYear</p>
+        <p><strong>Puan:</strong> @Model.AverageScore</p>
+        <p><strong>Ekleyen:</strong> @(Model.User?.UserName ?? "Bilinmiyor")</p>
+
+        <p>
+            <strong>Açıklama:</strong> @Model.Description
+        </p>
+
+        <div class="mt-3">
+            <a href="/User/AddFavorite/@Model.ContentId" class="btn btn-success">Favorilere Ekle</a>
+            <a href="/Content/Index" class="btn btn-secondary">Geri Dön</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4 mt-4">
+        <h4>💬 Yorumlar</h4>
+
+        @if (Context.Session.GetString("UserName") != null)
+        {
+            <form asp-controller="Content" asp-action="AddComment" method="post" class="mb-4">
+                <input type="hidden" name="contentId" value="@Model.ContentId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Yorumunuz</label>
+                    <textarea name="commentText" class="form-control" rows="3" placeholder="Yorum yazın..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Yorum Ekle</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Yorum yapabilmek için giriş yapmalısınız.
+                <a href="/Account/Login">Giriş Yap</a>
+            </div>
+        }
+
+        @if (Context.Session.GetString("UserName") != null)
+        {
+            <div class="card shadow-sm p-4 mt-4">
+                <h4>⭐ Puan Ver</h4>
+
+                <form asp-controller="Content" asp-action="RateContent" method="post">
+                    <input type="hidden" name="contentId" value="@Model.ContentId" />
+                    <input type="hidden" id="scoreInput" name="score" />
+
+                    <div id="starContainer" style="font-size:30px; cursor:pointer;">
+                        <span onclick="setRating(1)">☆</span>
+                        <span onclick="setRating(2)">☆</span>
+                        <span onclick="setRating(3)">☆</span>
+                        <span onclick="setRating(4)">☆</span>
+                        <span onclick="setRating(5)">☆</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning mt-3">Puanı Kaydet</button>
+                </form>
+            </div>
+        }
+
+        @{
+            var comments = ViewBag.Comments as List<OneriSistemi.Models.Comment>;
+        }
+
+        @if (comments == null || comments.Count == 0)
+        {
+            <div class="alert alert-warning mt-3">
+                Henüz yorum yapılmamış.
+            </div>
+        }
+        else
+        {
+            @foreach (var comment in comments)
+            {
+                <div class="border rounded p-3 mb-2 bg-light">
+                    <strong>👤 @(comment.User?.UserName ?? "Bilinmeyen kullanıcı")</strong>
+                    <p class="mb-0">@comment.CommentText</p>
+                </div>
+            }
+        }
+
+        <div class="mt-3">
+            <a href="/User/AddToMyList/@Model.ContentId?status=İzledim/Okudum" class="btn btn-primary">
+                İzledim / Okudum
+            </a>
+
+            <a href="/User/AddToMyList/@Model.ContentId?status=İzleyeceğim/Okuyacağım" class="btn btn-outline-primary">
+                İzleyeceğim / Okuyacağım
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setRating(rating) {
+        document.getElementById("scoreInput").value = rating;
+
+        let stars = document.getElementById("starContainer").children;
+
+        for (let i = 0; i < stars.length; i++) {
+            stars[i].innerText = i < rating ? "★" : "☆";
+        }
+    }
+</script>

@@ -1,0 +1,31 @@
+﻿@model List<OneriSistemi.Models.User>
+
+<div class="container mt-4">
+    <h2 class="mb-4">👤 Kullanıcılar</h2>
+
+    <div class="card shadow-sm p-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Kullanıcı Adı</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.UserId</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td>
+                            @(user.RoleId == 1 ? "Admin" : "User")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

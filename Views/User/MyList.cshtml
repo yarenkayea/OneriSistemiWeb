@@ -1,0 +1,65 @@
+﻿@model List<OneriSistemi.Models.UserList>
+
+<div class="container mt-4">
+    <h2 class="mb-4">📌 Listem</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Listenizde içerik bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                var content = item.Content;
+
+                if (content == null)
+                {
+                    continue;
+                }
+
+                var type = content.ContentType?.Trim();
+
+                string imagePath = type == "Dizi"
+                ? "/images/dizi.png"
+                : type == "Kitap"
+                ? "/images/kitap.png"
+                : "/images/film.jpg";
+
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <img src="@Url.Content(imagePath)"
+                             class="card-img-top"
+                             style="height:250px; object-fit:cover;"
+                             alt="@content.ContentType">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@content.Title</h5>
+
+                            <p>@content.Description</p>
+
+                            <p><strong>Tür:</strong> @content.ContentType</p>
+
+                            <p><strong>Kategori:</strong> @(content.Category?.CategoryName ?? "Kategori yok")</p>
+
+                            <p><strong>Puan:</strong> @content.AverageScore</p>
+
+                            <p><strong>Durum:</strong> @item.Status</p>
+
+                            <a href="/Content/Details/@content.ContentId" class="btn btn-dark">
+                                Detay
+                            </a>
+
+                            <a href="/User/RemoveFromMyList/@content.ContentId" class="btn btn-danger">
+                                Listeden Çıkar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
